@@ -51,6 +51,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -67,6 +68,7 @@ import com.edric.sakugizi.ui.theme.SakuDestructiveCoralText
 import com.edric.sakugizi.ui.theme.SakuDisabledBg
 import com.edric.sakugizi.ui.theme.SakuDisabledText
 import com.edric.sakugizi.ui.theme.SakuDragHandle
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuInactiveNavText
 import com.edric.sakugizi.ui.theme.SakuInputBorder
@@ -740,5 +742,16 @@ fun SakuConfirmBottomSheet(
             onClick = onDismiss,
             modifier = Modifier.fillMaxWidth()
         )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, name = "Top Bar & Bottom Nav Bar")
+@Composable
+private fun SakuBarsPreview() {
+    SakuGiziTheme {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            SakuTopAppBar(onBellClick = {})
+            SakuBottomNavBar(selectedTab = MainTab.Beranda, onSelectTab = {})
+        }
     }
 }

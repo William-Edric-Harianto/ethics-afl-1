@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.SakuCard
@@ -50,6 +51,7 @@ import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuDestructiveText
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuMintTint
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
@@ -365,4 +367,21 @@ private fun SuffixedNumberField(
             )
         }
     )
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S24 — Data Tubuh & BMR")
+@Composable
+private fun BodyBmrViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            BodyBmrView(
+                profile = UiUserProfile(
+                    body = UiBodyData(sex = "Perempuan", age = 22, weightKg = 55f, heightCm = 160f)
+                ),
+                onBack = {},
+                onUpdateProfile = {},
+                onNextActivity = {}
+            )
+        }
+    }
 }

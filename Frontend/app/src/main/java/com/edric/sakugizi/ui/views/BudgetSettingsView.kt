@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -38,6 +39,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.SakuCard
@@ -53,8 +55,10 @@ import com.edric.sakugizi.ui.components.UiExpense
 import com.edric.sakugizi.ui.components.UiUserProfile
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuBrandGreen
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCardSurface
 import com.edric.sakugizi.ui.theme.SakuDestructiveText
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuPrimaryGreen
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
@@ -358,5 +362,23 @@ fun BudgetSettingsView(
             },
             onDismiss = { showDeleteConfirm = false }
         )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S23 — Anggaran Makan")
+@Composable
+private fun BudgetSettingsViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            BudgetSettingsView(
+                profile = UiUserProfile(
+                    dailyBudget = 50000.0,
+                    budgetPeriod = "Harian",
+                    expenses = listOf(UiExpense(SakuUiCatalog.todayDateKey(), 18000L))
+                ),
+                onBack = {},
+                onUpdateProfile = {}
+            )
+        }
     }
 }

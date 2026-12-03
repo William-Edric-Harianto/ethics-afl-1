@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -30,6 +31,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.FoodArt
@@ -49,10 +51,12 @@ import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachBg
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachText
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCarbsBg
 import com.edric.sakugizi.ui.theme.SakuCardSurface
 import com.edric.sakugizi.ui.theme.SakuFatBg
 import com.edric.sakugizi.ui.theme.SakuFoodTileBg
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuMintTint
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
@@ -468,5 +472,50 @@ private fun PlanBadge(text: String, bg: Color) {
             fontSize = 11.sp,
             color = Color(0xFF53665A)
         )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S15 — Rencana Kosong")
+@Composable
+private fun PlannerEmptyViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            PlannerView(
+                plans = emptyList(),
+                stock = SakuUiCatalog.initialStock,
+                profile = UiUserProfile(),
+                activeHorizon = "1 Hari",
+                onHorizonChange = {},
+                onOpenSetup = {},
+                onUpdatePlans = {},
+                onUpdateStock = {},
+                onLogPlannedMeal = { _, _, _ -> }
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S17 — Rencana Aktif")
+@Composable
+private fun PlannerPopulatedViewPreview() {
+    val today = SakuUiCatalog.todayDateKey()
+    val samplePlans = listOf(
+        UiPlannedMeal("p1", today, "Sarapan", 0, 1.0, false, "1 Hari"),
+        UiPlannedMeal("p2", today, "Makan Siang", 1, 1.0, false, "1 Hari")
+    )
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            PlannerView(
+                plans = samplePlans,
+                stock = SakuUiCatalog.initialStock,
+                profile = UiUserProfile(),
+                activeHorizon = "1 Hari",
+                onHorizonChange = {},
+                onOpenSetup = {},
+                onUpdatePlans = {},
+                onUpdateStock = {},
+                onLogPlannedMeal = { _, _, _ -> }
+            )
+        }
     }
 }

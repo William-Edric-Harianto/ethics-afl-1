@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.IntroArt
@@ -45,6 +46,7 @@ import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCardSurface
 import com.edric.sakugizi.ui.theme.SakuDotActive
 import com.edric.sakugizi.ui.theme.SakuDotInactive
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuMintTint
 import com.edric.sakugizi.ui.theme.SakuOnboardingLavender
@@ -278,5 +280,13 @@ fun OnboardingView(
                 )
             }
         }
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true, name = "S02-S04 — Onboarding")
+@Composable
+private fun OnboardingViewPreview() {
+    SakuGiziTheme {
+        OnboardingView(onComplete = {})
     }
 }

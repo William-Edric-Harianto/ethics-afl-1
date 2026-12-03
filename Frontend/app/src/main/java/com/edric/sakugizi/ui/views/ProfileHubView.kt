@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.SakuCard
@@ -48,16 +49,19 @@ import com.edric.sakugizi.ui.components.SakuIcon
 import com.edric.sakugizi.ui.components.SakuMascot
 import com.edric.sakugizi.ui.components.SakuSectionHeading
 import com.edric.sakugizi.ui.components.SakuUiCatalog
+import com.edric.sakugizi.ui.components.UiBodyData
 import com.edric.sakugizi.ui.components.UiUserProfile
 import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachBg
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCarbsBg
 import com.edric.sakugizi.ui.theme.SakuCardSurface
 import com.edric.sakugizi.ui.theme.SakuDestructiveSoftBg
 import com.edric.sakugizi.ui.theme.SakuDestructiveText
 import com.edric.sakugizi.ui.theme.SakuDivider
 import com.edric.sakugizi.ui.theme.SakuFatBg
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
 import com.edric.sakugizi.ui.theme.SakuProteinBg
@@ -471,5 +475,32 @@ private fun MetricColumn(label: String, value: Int, modifier: Modifier = Modifie
             fontSize = 11.sp,
             color = Color(0xFF526D54)
         )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S22 — Profil Hub")
+@Composable
+private fun ProfileHubViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            ProfileHubView(
+                profile = UiUserProfile(
+                    name = "Nadia",
+                    username = "nadia_sehat",
+                    goalKcal = 1800,
+                    dailyBudget = 50000.0,
+                    body = UiBodyData(sex = "Perempuan", age = 22, weightKg = 55f, heightCm = 160f),
+                    activityFactor = 1.55,
+                    targetGoal = "Pertahankan Berat Badan"
+                ),
+                onOpenBudget = {},
+                onOpenBody = {},
+                onOpenActivity = {},
+                onOpenTarget = {},
+                onOpenAccount = {},
+                onReplayOnboarding = {},
+                onLogout = {}
+            )
+        }
     }
 }

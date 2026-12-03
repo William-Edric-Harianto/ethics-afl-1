@@ -42,6 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.FoodArt
@@ -59,12 +60,14 @@ import com.edric.sakugizi.ui.components.SakuTextField
 import com.edric.sakugizi.ui.components.SakuUiCatalog
 import com.edric.sakugizi.ui.components.UiStockItem
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCardSurface
 import com.edric.sakugizi.ui.theme.SakuDestructiveOutlineBorder
 import com.edric.sakugizi.ui.theme.SakuDestructiveOutlineText
 import com.edric.sakugizi.ui.theme.SakuDestructiveSoftAltBg
 import com.edric.sakugizi.ui.theme.SakuDestructiveText
 import com.edric.sakugizi.ui.theme.SakuDivider
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuPrimaryGreen
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
@@ -466,6 +469,20 @@ fun FridgeView(
                     message = "Stok berhasil diperbarui!"
                 },
                 modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S18 — Isi Kulkas")
+@Composable
+private fun FridgeViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            FridgeView(
+                stock = SakuUiCatalog.initialStock,
+                onUpdateStock = {},
+                onOpenAdd = {}
             )
         }
     }

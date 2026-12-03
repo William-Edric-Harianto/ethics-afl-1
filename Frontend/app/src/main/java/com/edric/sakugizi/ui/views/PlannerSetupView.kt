@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.SakuBackLink
@@ -48,8 +49,10 @@ import com.edric.sakugizi.ui.components.UiStockItem
 import com.edric.sakugizi.ui.components.UiUserProfile
 import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCardBorder
 import com.edric.sakugizi.ui.theme.SakuCardSurface
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuMintTint
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
@@ -373,5 +376,23 @@ fun PlannerSetupView(
             },
             modifier = Modifier.fillMaxWidth()
         )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S16 — Atur Rencana Makan")
+@Composable
+private fun PlannerSetupViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            PlannerSetupView(
+                stock = SakuUiCatalog.initialStock,
+                profile = UiUserProfile(),
+                initialHorizon = "1 Hari",
+                onBack = {},
+                onOpenTarget = {},
+                onOpenBudget = {},
+                onGeneratePlan = { _, _ -> }
+            )
+        }
     }
 }

@@ -34,6 +34,7 @@ import com.edric.sakugizi.ui.views.SplashView
 @Composable
 fun SakuGiziNavHost(
     navController: NavHostController,
+    startDestination: Any = SplashDestination,
     loggedIn: Boolean,
     profile: UiUserProfile,
     meals: List<UiFoodEntry>,
@@ -62,7 +63,7 @@ fun SakuGiziNavHost(
 ) {
     NavHost(
         navController = navController,
-        startDestination = SplashDestination,
+        startDestination = startDestination,
         modifier = modifier,
         enterTransition = { EnterTransition.None },
         exitTransition = { ExitTransition.None },

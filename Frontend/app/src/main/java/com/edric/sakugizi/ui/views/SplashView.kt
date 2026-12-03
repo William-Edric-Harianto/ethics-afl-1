@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.PocketLogo
@@ -39,6 +40,7 @@ import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuBrandGreen
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachBg
 import com.edric.sakugizi.ui.theme.SakuCanvasBg
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuMintTint
 import com.edric.sakugizi.ui.theme.SakuSplashDot
@@ -139,5 +141,13 @@ fun SplashView(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true, name = "S01 — Splash")
+@Composable
+private fun SplashViewPreview() {
+    SakuGiziTheme {
+        SplashView(onFinished = {})
     }
 }

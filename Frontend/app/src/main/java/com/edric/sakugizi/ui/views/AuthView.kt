@@ -47,6 +47,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.AuthMode
@@ -59,11 +60,13 @@ import com.edric.sakugizi.ui.components.SakuSecondaryButton
 import com.edric.sakugizi.ui.components.SakuTextField
 import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCardBorder
 import com.edric.sakugizi.ui.theme.SakuCardSurface
 import com.edric.sakugizi.ui.theme.SakuDragHandle
 import com.edric.sakugizi.ui.theme.SakuFatBg
 import com.edric.sakugizi.ui.theme.SakuFatText
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
 import com.edric.sakugizi.ui.theme.SakuScrim
@@ -397,6 +400,36 @@ fun AuthView(
                         onModeChange(if (isRegister) AuthMode.Masuk else AuthMode.Daftar)
                     }
                     .padding(horizontal = 4.dp, vertical = 6.dp)
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S11 — Masuk")
+@Composable
+private fun AuthMasukViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            AuthView(
+                mode = AuthMode.Masuk,
+                onModeChange = {},
+                onBack = {},
+                onComplete = { _, _, _ -> }
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S12 — Daftar")
+@Composable
+private fun AuthDaftarViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            AuthView(
+                mode = AuthMode.Daftar,
+                onModeChange = {},
+                onBack = {},
+                onComplete = { _, _, _ -> }
             )
         }
     }

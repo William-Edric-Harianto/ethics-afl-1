@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.FoodArt
@@ -61,6 +62,7 @@ import com.edric.sakugizi.ui.theme.SakuBrandGreen
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachBg
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachText
 import com.edric.sakugizi.ui.theme.SakuCalorieRingArc
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCarbsBarDaily
 import com.edric.sakugizi.ui.theme.SakuCarbsBg
 import com.edric.sakugizi.ui.theme.SakuCardBorder
@@ -70,6 +72,7 @@ import com.edric.sakugizi.ui.theme.SakuDivider
 import com.edric.sakugizi.ui.theme.SakuFatBar
 import com.edric.sakugizi.ui.theme.SakuFatBg
 import com.edric.sakugizi.ui.theme.SakuFatTileText
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuMintTint
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
@@ -732,5 +735,27 @@ private fun MacroMiniPill(text: String, bg: Color) {
             fontSize = 11.sp,
             color = Color(0xFF5A625B)
         )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S13 — Beranda")
+@Composable
+private fun HomeTrackerViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            HomeTrackerView(
+                meals = SakuUiCatalog.initialMeals,
+                profile = UiUserProfile(
+                    name = "Nadia",
+                    goalKcal = 1800,
+                    dailyBudget = 50000.0,
+                    targetGoal = "Pertahankan Berat Badan"
+                ),
+                onDeleteMeal = {},
+                onAddMealForSlot = { _, _ -> },
+                onOpenBudget = {},
+                onOpenTarget = {}
+            )
+        }
     }
 }

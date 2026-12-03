@@ -14,6 +14,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.SakuCard
@@ -38,6 +40,8 @@ import com.edric.sakugizi.ui.components.SakuTextField
 import com.edric.sakugizi.ui.components.UiUserProfile
 import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
 
 /**
@@ -163,6 +167,20 @@ fun EditAccountView(
                     }
                 },
                 modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S27 — Ubah Profil")
+@Composable
+private fun EditAccountViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            EditAccountView(
+                profile = UiUserProfile(name = "Nadia", username = "nadia_sehat"),
+                onBack = {},
+                onUpdateProfile = {}
             )
         }
     }

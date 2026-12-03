@@ -32,6 +32,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.FoodArt
@@ -46,11 +47,13 @@ import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachBg
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachText
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCarbsBar
 import com.edric.sakugizi.ui.theme.SakuCarbsBg
 import com.edric.sakugizi.ui.theme.SakuCardSurface
 import com.edric.sakugizi.ui.theme.SakuFatBar
 import com.edric.sakugizi.ui.theme.SakuFatBg
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuPillNeutralBg
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
@@ -332,5 +335,21 @@ fun NutritionResultView(
             textAlign = TextAlign.Center,
             modifier = Modifier.fillMaxWidth()
         )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S09 — Hasil Nilai Gizi")
+@Composable
+private fun NutritionResultViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            NutritionResultView(
+                result = SakuUiCatalog.menuData.first(),
+                initialSlot = "Makan Siang",
+                onBack = {},
+                onSave = { _, _ -> },
+                onCalculateAgain = {}
+            )
+        }
     }
 }

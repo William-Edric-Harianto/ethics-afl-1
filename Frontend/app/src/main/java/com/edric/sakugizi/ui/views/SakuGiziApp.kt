@@ -11,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavHostController
@@ -44,14 +45,18 @@ import com.edric.sakugizi.ui.components.UiPendingAction
 import com.edric.sakugizi.ui.components.UiPlannedMeal
 import com.edric.sakugizi.ui.components.UiUserProfile
 import com.edric.sakugizi.ui.theme.SakuCanvasBg
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 
 @Composable
 fun SakuGiziApp(
-    navController: NavHostController = rememberNavController()
+    navController: NavHostController = rememberNavController(),
+    startDestination: Any = SplashDestination,
+    initialLoggedIn: Boolean = false,
+    initialIntroDone: Boolean = false
 ) {
     // UI-layer prototype state (to be replaced with ViewModels / Repositories / DataStore later)
-    var introDone by remember { mutableStateOf(false) }
-    var loggedIn by remember { mutableStateOf(false) }
+    var introDone by remember { mutableStateOf(initialIntroDone) }
+    var loggedIn by remember { mutableStateOf(initialLoggedIn) }
     var profile by remember { mutableStateOf(UiUserProfile()) }
     var meals by remember { mutableStateOf(SakuUiCatalog.initialMeals) }
     var stock by remember { mutableStateOf(SakuUiCatalog.initialStock) }
@@ -67,12 +72,23 @@ fun SakuGiziApp(
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
 
-    val isFullScreenLaunch = currentDestination == null ||
+    val isFullScreenLaunch = if (currentDestination == null) {
+        startDestination == SplashDestination || startDestination == OnboardingDestination
+    } else {
         currentDestination.hasRoute<SplashDestination>() ||
-        currentDestination.hasRoute<OnboardingDestination>()
+            currentDestination.hasRoute<OnboardingDestination>()
+    }
 
     val selectedTab: MainTab? = when {
-        currentDestination == null -> null
+        currentDestination == null -> when (startDestination) {
+            HomeDestination -> MainTab.Beranda
+            CalculatorDestination, NutritionResultDestination -> MainTab.Hitung
+            PlannerDestination, PlannerSetupDestination -> MainTab.Rencana
+            FridgeDestination, AddFridgeItemDestination -> MainTab.Kulkas
+            ProfileHubDestination, BudgetSettingsDestination, BodyBmrDestination,
+            ActivityTdeeDestination, GoalTargetDestination, EditAccountDestination -> MainTab.Profil
+            else -> null
+        }
         currentDestination.hasRoute<AuthDestination>() -> null
         currentDestination.hasRoute<HomeDestination>() -> MainTab.Beranda
         currentDestination.hasRoute<CalculatorDestination>() ||
@@ -91,6 +107,15 @@ fun SakuGiziApp(
     }
 
     fun navigateToRootTab(tab: MainTab) {
+        val alreadyAtRoot = when (tab) {
+            MainTab.Beranda -> currentDestination?.hasRoute<HomeDestination>() == true
+            MainTab.Hitung -> currentDestination?.hasRoute<CalculatorDestination>() == true
+            MainTab.Rencana -> currentDestination?.hasRoute<PlannerDestination>() == true
+            MainTab.Kulkas -> currentDestination?.hasRoute<FridgeDestination>() == true
+            MainTab.Profil -> currentDestination?.hasRoute<ProfileHubDestination>() == true
+        }
+        if (alreadyAtRoot) return
+
         val dest: Any = when (tab) {
             MainTab.Beranda -> HomeDestination
             MainTab.Hitung -> CalculatorDestination
@@ -176,6 +201,7 @@ fun SakuGiziApp(
 
             SakuGiziNavHost(
                 navController = navController,
+                startDestination = startDestination,
                 loggedIn = loggedIn,
                 profile = profile,
                 meals = meals,
@@ -291,6 +317,30 @@ fun SakuGiziApp(
                     launchSingleTop = true
                 }
             }
+        )
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true, name = "SakuGizi App — Beranda")
+@Composable
+private fun SakuGiziAppHomePreview() {
+    SakuGiziTheme {
+        SakuGiziApp(
+            startDestination = HomeDestination,
+            initialLoggedIn = true,
+            initialIntroDone = true
+        )
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true, name = "SakuGizi App — Mode Tamu")
+@Composable
+private fun SakuGiziAppGuestPreview() {
+    SakuGiziTheme {
+        SakuGiziApp(
+            startDestination = CalculatorDestination,
+            initialLoggedIn = false,
+            initialIntroDone = true
         )
     }
 }

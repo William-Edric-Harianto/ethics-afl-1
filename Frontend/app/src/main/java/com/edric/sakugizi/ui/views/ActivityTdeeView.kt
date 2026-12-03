@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.SakuCard
@@ -47,6 +48,7 @@ import com.edric.sakugizi.ui.components.SakuSecondaryButton
 import com.edric.sakugizi.ui.components.SakuSectionHeading
 import com.edric.sakugizi.ui.components.SakuSubHeader
 import com.edric.sakugizi.ui.components.SakuUiCatalog
+import com.edric.sakugizi.ui.components.UiBodyData
 import com.edric.sakugizi.ui.components.UiUserProfile
 import com.edric.sakugizi.ui.theme.SakuActivePillText
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
@@ -55,8 +57,10 @@ import com.edric.sakugizi.ui.theme.SakuCaloriePeachBg
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachBorder
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachDarkText
 import com.edric.sakugizi.ui.theme.SakuCaloriePeachText
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCardBorder
 import com.edric.sakugizi.ui.theme.SakuCardSurface
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuMintTint
 import com.edric.sakugizi.ui.theme.SakuPrimaryGreen
@@ -388,6 +392,25 @@ fun ActivityTdeeView(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 14.sp,
                 color = SakuActivePillText
+            )
+        }
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S25 — Aktivitas & TDEE")
+@Composable
+private fun ActivityTdeeViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            ActivityTdeeView(
+                profile = UiUserProfile(
+                    body = UiBodyData(sex = "Perempuan", age = 22, weightKg = 55f, heightCm = 160f),
+                    activityFactor = 1.55
+                ),
+                onBack = {},
+                onUpdateProfile = {},
+                onOpenBody = {},
+                onNextTarget = {}
             )
         }
     }

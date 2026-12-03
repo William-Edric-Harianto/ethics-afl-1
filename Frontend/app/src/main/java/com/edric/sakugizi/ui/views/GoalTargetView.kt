@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.edric.sakugizi.ui.components.SakuCard
@@ -45,11 +46,14 @@ import com.edric.sakugizi.ui.components.SakuPrimaryButton
 import com.edric.sakugizi.ui.components.SakuSubHeader
 import com.edric.sakugizi.ui.components.SakuTextField
 import com.edric.sakugizi.ui.components.SakuUiCatalog
+import com.edric.sakugizi.ui.components.UiBodyData
 import com.edric.sakugizi.ui.components.UiUserProfile
 import com.edric.sakugizi.ui.theme.SakuBodyFontFamily
 import com.edric.sakugizi.ui.theme.SakuBrandGreen
+import com.edric.sakugizi.ui.theme.SakuCanvasBg
 import com.edric.sakugizi.ui.theme.SakuCardBorder
 import com.edric.sakugizi.ui.theme.SakuCardSurface
+import com.edric.sakugizi.ui.theme.SakuGiziTheme
 import com.edric.sakugizi.ui.theme.SakuHeadingFontFamily
 import com.edric.sakugizi.ui.theme.SakuPrimaryText
 import com.edric.sakugizi.ui.theme.SakuSecondaryText
@@ -264,5 +268,25 @@ fun GoalTargetView(
             },
             modifier = Modifier.fillMaxWidth()
         )
+    }
+}
+
+@Preview(showBackground = true, backgroundColor = 0xFFFAF9F5, showSystemUi = true, name = "S26 — Target Gizi")
+@Composable
+private fun GoalTargetViewPreview() {
+    SakuGiziTheme {
+        Surface(color = SakuCanvasBg) {
+            GoalTargetView(
+                profile = UiUserProfile(
+                    goalKcal = 1800,
+                    body = UiBodyData(sex = "Perempuan", age = 22, weightKg = 55f, heightCm = 160f),
+                    activityFactor = 1.55,
+                    targetGoal = "Pertahankan Berat Badan"
+                ),
+                onBack = {},
+                onUpdateProfile = {},
+                onOpenBody = {}
+            )
+        }
     }
 }
